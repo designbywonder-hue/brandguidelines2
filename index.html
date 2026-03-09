@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Guidelines — Studio Identity System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & TOKENS ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --dark:       #141413;
+  --light:      #faf9f5;
+  --mid-gray:   #b0aea5;
+  --light-gray: #e8e6dc;
+  --orange:     #d97757;
+  --blue:       #6a9bcc;
+  --green:      #788c5d;
+  --orange-tint:#f4d3c7;
+  --blue-tint:  #d0e3f2;
+  --green-tint: #d2dbc5;
+  --head:       'Poppins', sans-serif;
+  --body:       'Lora', serif;
+  --mono:       'DM Mono', monospace;
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --radius:     4px;
+  --nav-h:      64px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--light);
+  color: var(--dark);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── CUSTOM SCROLLBAR ──────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--light-gray); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+/* ─── SELECTION ──────────────────────────────── */
+::selection { background: var(--orange); color: var(--light); }
+
+/* ─── NAV ──────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: var(--dark);
+  display: flex; align-items: center;
+  padding: 0 2.5rem;
+  gap: 0;
+}
+
+.nav-logo {
+  font-family: var(--head);
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  flex: 1;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+
+.nav-logo-mark {
+  width: 28px; height: 28px;
+  background: var(--orange);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease-out);
+}
+.nav-logo:hover .nav-logo-mark { transform: rotate(180deg); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--light); background: rgba(255,255,255,0.07); }
+.nav-links a.active { color: var(--orange); }
+
+.nav-cta {
+  margin-left: 1.5rem;
+  background: var(--orange) !important;
+  color: var(--light) !important;
+  padding: 0.45rem 1.1rem !important;
+}
+.nav-cta:hover { background: #c4674a !important; }
+
+/* ─── HERO ──────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  padding-top: var(--nav-h);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Noise texture overlay */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-left {
+  padding: 7rem 3rem 5rem 3.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--orange);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 2rem; height: 1px;
+  background: var(--orange);
+}
+
+.hero-title {
+  font-family: var(--head);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 0.95;
+  color: var(--light);
+  margin-bottom: 2.2rem;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.35s forwards;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--orange);
+  display: block;
+}
+
+.hero-desc {
+  font-family: var(--body);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--mid-gray);
+  max-width: 440px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.5s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.65s forwards;
+}
+
+.btn {
+  font-family: var(--head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s, background 0.2s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--orange);
+  color: var(--light);
+  box-shadow: 0 4px 20px rgba(217,119,87,0.4);
+}
+.btn-primary:hover { box-shadow: 0 8px 30px rgba(217,119,87,0.5); }
+.btn-ghost {
+  background: transparent;
+  color: var(--light);
+  border: 1px solid rgba(250,249,245,0.2);
+}
+.btn-ghost:hover { border-color: rgba(250,249,245,0.5); }
+
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  animation: fadeIn 1.2s var(--ease-out) 0.8s forwards;
+}
+
+/* Color stack visual */
+.color-stack {
+  width: 320px;
+  display: flex; flex-direction: column; gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  transform: rotate(-2deg);
+}
+
+.color-bar {
+  height: 68px;
+  display: flex; align-items: center;
+  padding: 0 1.5rem;
+  justify-content: space-between;
+  transition: height 0.3s var(--ease-out);
+}
+.color-bar:hover { height: 90px; }
+.color-bar-label {
+  font-family: var(--head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.color-bar-hex {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.hero-stats {
+  position: absolute;
+  bottom: 3rem; left: 3.5rem; right: 2rem;
+  display: flex; gap: 2.5rem; z-index: 1;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 1s forwards;
+}
+.stat {
+  display: flex; flex-direction: column; gap: 0.2rem;
+}
+.stat-number {
+  font-family: var(--head);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--light);
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── SECTION LAYOUT ──────────────────────────────────── */
+section {
+  padding: 7rem 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--orange);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-label::before {
+  content: '';
+  display: block; width: 1.5rem; height: 1px;
+  background: var(--orange);
+}
+
+.section-title {
+  font-family: var(--head);
+  font-weight: 900;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+.section-sub {
+  font-family: var(--body);
+  font-size: 1.05rem;
+  color: var(--mid-gray);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 4rem;
+}
+
+/* ─── COLORS SECTION ──────────────────────────────────── */
+#colors { background: var(--light); }
+
+.colors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.color-card {
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+  cursor: pointer;
+}
+.color-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+.color-swatch {
+  height: 160px;
+  position: relative;
+  display: flex; align-items: flex-end;
+  padding: 1rem;
+}
+.color-swatch-copy {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.6rem;
+  background: rgba(0,0,0,0.2);
+  border-radius: 3px;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+.color-card:hover .color-swatch-copy { opacity: 1; }
+
+.color-info {
+  padding: 1.2rem 1.4rem;
+}
+.color-name {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+.color-hex {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--mid-gray);
+  margin-bottom: 0.8rem;
+}
+.color-usage {
+  font-family: var(--body);
+  font-size: 0.82rem;
+  color: var(--mid-gray);
+  line-height: 1.5;
+}
+
+.color-role-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  margin-top: 0.8rem;
+}
+
+/* ─── TOAST ────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  background: var(--dark);
+  color: var(--light);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--orange);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s var(--ease-out);
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ─── TYPOGRAPHY SECTION ──────────────────────────────────── */
+#typography { background: var(--dark); color: var(--light); }
+#typography .section-title { color: var(--light); }
+#typography .section-sub { color: var(--mid-gray); }
+
+.type-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.type-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 2.5rem;
+  transition: border-color 0.3s;
+}
+.type-block:hover { border-color: rgba(255,255,255,0.18); }
+
+.type-specimen {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.type-specimen.poppins { font-family: var(--head); font-weight: 900; color: var(--light); }
+.type-specimen.lora { font-family: var(--body); font-style: italic; color: var(--blue); }
+
+.type-meta { display: flex; flex-direction: column; gap: 0.5rem; }
+.type-name {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--light);
+}
+.type-detail {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--mid-gray);
+  line-height: 1.8;
+}
+
+.type-scale {
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.type-scale-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  gap: 1rem;
+  transition: background 0.2s;
+}
+.type-scale-row:last-child { border-bottom: none; }
+.type-scale-row:hover { background: rgba(255,255,255,0.04); }
+.type-scale-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.type-scale-sample { color: var(--light); line-height: 1.2; }
+.type-scale-spec {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--mid-gray);
+  text-align: right;
+}
+
+/* ─── LOGO SECTION ──────────────────────────────────── */
+#logo { background: var(--light-gray); }
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.logo-card {
+  background: var(--light);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.logo-card.dark-bg { background: var(--dark); }
+.logo-card.orange-bg { background: var(--orange); }
+
+.logo-canvas {
+  height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+.logo-mark-lg {
+  display: flex; align-items: center; gap: 1rem;
+}
+.logo-mark-shape {
+  width: 50px; height: 50px;
+  background: var(--orange);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+.logo-mark-shape.white { background: var(--light); }
+.logo-mark-shape.dark { background: var(--dark); }
+
+.logo-mark-text {
+  font-family: var(--head);
+  font-weight: 900;
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.logo-card-footer {
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--light-gray);
+}
+.logo-card.dark-bg .logo-card-footer { border-color: rgba(255,255,255,0.1); }
+.logo-card.orange-bg .logo-card-footer { border-color: rgba(0,0,0,0.1); }
+
+.logo-card-name {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.logo-card.dark-bg .logo-card-name { color: var(--mid-gray); }
+.logo-card.orange-bg .logo-card-name { color: rgba(255,255,255,0.8); }
+
+.download-btn {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--mid-gray);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 3px;
+  transition: all 0.2s;
+  cursor: pointer;
+  background: none;
+}
+.download-btn:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.logo-card.dark-bg .download-btn { border-color: rgba(255,255,255,0.15); }
+
+/* ─── USAGE RULES ──────────────────────────────────── */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.do-block, .dont-block {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.do-block { border-top: 3px solid var(--green); }
+.dont-block { border-top: 3px solid #c0392b; }
+
+.do-header, .dont-header {
+  padding: 0.7rem 1.2rem;
+  font-family: var(--head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.do-header { background: #d2dbc5; color: var(--green); }
+.dont-header { background: #fddede; color: #c0392b; }
+
+.do-body, .dont-body {
+  background: white;
+  padding: 1.2rem 1.4rem;
+}
+.rule-item {
+  font-family: var(--body);
+  font-size: 0.88rem;
+  color: var(--dark);
+  line-height: 1.6;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--light-gray);
+  display: flex; align-items: flex-start; gap: 0.7rem;
+}
+.rule-item:last-child { border-bottom: none; padding-bottom: 0; }
+.rule-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.85rem; }
+
+/* ─── SPACING SECTION ──────────────────────────────────── */
+#spacing { background: var(--light); }
+
+.spacing-demo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.spacing-card {
+  background: var(--light-gray);
+  border-radius: 6px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.spacing-visual {
+  background: var(--orange);
+  border-radius: 3px;
+  margin: 0 auto 1rem;
+  transition: width 0.3s, height 0.3s;
+}
+.spacing-value {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 0.2rem;
+}
+.spacing-name {
+  font-family: var(--head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─── COMPONENTS / VOICE ──────────────────────────────────── */
+#voice { background: var(--dark); color: var(--light); }
+#voice .section-title { color: var(--light); }
+#voice .section-sub { color: var(--mid-gray); }
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.voice-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 2rem;
+  transition: transform 0.3s var(--ease-out), border-color 0.3s, background 0.3s;
+}
+.voice-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--orange);
+  background: rgba(217,119,87,0.06);
+}
+.voice-icon {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+}
+.voice-trait {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--light);
+  margin-bottom: 0.5rem;
+}
+.voice-desc {
+  font-family: var(--body);
+  font-size: 0.88rem;
+  color: var(--mid-gray);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.voice-example {
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--blue);
+  padding: 0.8rem;
+  background: rgba(106,155,204,0.08);
+  border-left: 2px solid var(--blue);
+  border-radius: 0 4px 4px 0;
+  line-height: 1.5;
+}
+
+/* ─── DOWNLOAD ──────────────────────────────────── */
+#downloads { background: var(--orange); }
+#downloads .section-label { color: rgba(255,255,255,0.7); }
+#downloads .section-label::before { background: rgba(255,255,255,0.7); }
+#downloads .section-title { color: var(--light); }
+#downloads .section-sub { color: rgba(255,255,255,0.75); max-width: 600px; }
+
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.dl-card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 1.8rem;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s var(--ease-out);
+  text-align: left;
+}
+.dl-card:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-4px);
+}
+.dl-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.dl-name {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--light);
+  margin-bottom: 0.4rem;
+}
+.dl-desc {
+  font-family: var(--body);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+.dl-formats {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+}
+.dl-tag {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(255,255,255,0.15);
+  color: var(--light);
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── FOOTER ──────────────────────────────────── */
+footer {
+  background: var(--dark);
+  padding: 3rem 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--mid-gray);
+}
+.footer-version {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--mid-gray);
+  background: rgba(255,255,255,0.06);
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+}
+
+/* ─── SIDEBAR NAV DOTS ──────────────────────────────── */
+.side-nav {
+  position: fixed;
+  right: 1.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 99;
+}
+.side-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--mid-gray);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.side-dot.active, .side-dot:hover {
+  background: var(--orange);
+  transform: scale(1.5);
+}
+
+/* ─── ANIMATIONS ──────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── SEARCH BAR ──────────────────────────────────── */
+.search-bar {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.search-bar:focus-within {
+  border-color: var(--orange);
+  background: rgba(255,255,255,0.08);
+}
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  color: var(--light);
+  width: 200px;
+}
+.search-bar input::placeholder { color: var(--mid-gray); }
+.search-icon { color: var(--mid-gray); font-size: 0.85rem; }
+
+/* ─── DIVIDER ──────────────────────────────────── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--orange), transparent);
+  margin-bottom: 4rem;
+  opacity: 0.4;
+}
+
+/* ─── ACCENT CYCLING VISUAL ──────────────────────────── */
+.accent-cycle {
+  display: flex; align-items: center; gap: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 2rem;
+  height: 8px;
+}
+.cycle-seg {
+  flex: 1;
+  height: 100%;
+  transition: flex 0.4s var(--ease-out);
+}
+.cycle-seg:hover { flex: 2; }
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-stats { position: relative; bottom: auto; left: auto; margin-top: 3rem; }
+  .colors-grid { grid-template-columns: repeat(2, 1fr); }
+  .type-showcase { grid-template-columns: 1fr; }
+  .logo-grid { grid-template-columns: 1fr; }
+  .do-dont { grid-template-columns: 1fr; }
+  .downloads-grid { grid-template-columns: 1fr 1fr; }
+  .voice-grid { grid-template-columns: 1fr; }
+  .spacing-demo { grid-template-columns: repeat(2, 1fr); }
+  .side-nav { display: none; }
+  nav .search-bar { display: none; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark"></div>
+    Studio
+  </div>
+  <div class="search-bar">
+    <span class="search-icon">⌕</span>
+    <input type="text" placeholder="Search guidelines..." id="searchInput">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#colors" class="nav-link">Colors</a></li>
+    <li><a href="#typography" class="nav-link">Type</a></li>
+    <li><a href="#logo" class="nav-link">Logo</a></li>
+    <li><a href="#spacing" class="nav-link">Spacing</a></li>
+    <li><a href="#voice" class="nav-link">Voice</a></li>
+    <li><a href="#downloads" class="nav-link nav-cta btn">↓ Assets</a></li>
+  </ul>
+</nav>
+
+<!-- SIDE NAV DOTS -->
+<div class="side-nav" id="sideNav">
+  <div class="side-dot active" data-section="hero" title="Overview"></div>
+  <div class="side-dot" data-section="colors" title="Colors"></div>
+  <div class="side-dot" data-section="typography" title="Typography"></div>
+  <div class="side-dot" data-section="logo" title="Logo"></div>
+  <div class="side-dot" data-section="spacing" title="Spacing"></div>
+  <div class="side-dot" data-section="voice" title="Voice"></div>
+  <div class="side-dot" data-section="downloads" title="Downloads"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section id="hero" class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Brand Identity System · v2.1</div>
+    <h1 class="hero-title">
+      One Brand.<br>
+      <em>Every Surface.</em>
+    </h1>
+    <p class="hero-desc">
+      A complete visual identity system for teams who ship work that matters.
+      Explore the palette, typography, logo rules, and voice guidelines that make up our brand DNA.
+    </p>
+    <div class="hero-actions">
+      <a href="#colors" class="btn btn-primary">Explore Guidelines →</a>
+      <a href="#downloads" class="btn btn-ghost">↓ Download All Assets</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Brand Colors</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Typefaces</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">18</span>
+        <span class="stat-label">Asset Files</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Possibilities</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="color-stack">
+      <div class="color-bar" style="background:#141413;">
+        <span class="color-bar-label" style="color:#faf9f5;">Dark</span>
+        <span class="color-bar-hex" style="color:#b0aea5;">#141413</span>
+      </div>
+      <div class="color-bar" style="background:#d97757;">
+        <span class="color-bar-label" style="color:#faf9f5;">Orange</span>
+        <span class="color-bar-hex" style="color:rgba(250,249,245,0.7);">#d97757</span>
+      </div>
+      <div class="color-bar" style="background:#6a9bcc;">
+        <span class="color-bar-label" style="color:#faf9f5;">Blue</span>
+        <span class="color-bar-hex" style="color:rgba(250,249,245,0.7);">#6a9bcc</span>
+      </div>
+      <div class="color-bar" style="background:#788c5d;">
+        <span class="color-bar-label" style="color:#faf9f5;">Green</span>
+        <span class="color-bar-hex" style="color:rgba(250,249,245,0.7);">#788c5d</span>
+      </div>
+      <div class="color-bar" style="background:#b0aea5;">
+        <span class="color-bar-label" style="color:#faf9f5;">Mid Gray</span>
+        <span class="color-bar-hex" style="color:rgba(250,249,245,0.7);">#b0aea5</span>
+      </div>
+      <div class="color-bar" style="background:#e8e6dc;">
+        <span class="color-bar-label" style="color:#141413;">Light Gray</span>
+        <span class="color-bar-hex" style="color:#b0aea5;">#e8e6dc</span>
+      </div>
+      <div class="color-bar" style="background:#faf9f5; border-top: 1px solid #e8e6dc;">
+        <span class="color-bar-label" style="color:#141413;">Light</span>
+        <span class="color-bar-hex" style="color:#b0aea5;">#faf9f5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COLORS ─────────────────────────────────────── -->
+<section id="colors">
+  <div class="container">
+    <div class="section-divider"></div>
+    <div class="section-label reveal">01 / Color System</div>
+    <h2 class="section-title reveal reveal-delay-1">The Palette</h2>
+    <p class="section-sub reveal reveal-delay-2">
+      Seven carefully considered colors that form a complete identity system.
+      Accents cycle Orange → Blue → Green. Never use all at once.
+    </p>
+
+    <div class="colors-grid">
+      <!-- Dark -->
+      <div class="color-card reveal reveal-delay-1" onclick="copyColor('#141413', 'Dark')">
+        <div class="color-swatch" style="background:#141413;">
+          <span class="color-swatch-copy" style="color:#faf9f5;">Copy hex</span>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Dark</div>
+          <div class="color-hex">#141413</div>
+          <div class="color-usage">Primary text. Dark slide and section backgrounds. The backbone of the system.</div>
+          <span class="color-role-tag" style="background:#e8e6dc; color:#141413;">Primary Text</span>
+        </div>
+      </div>
+      <!-- Orange -->
+      <div class="color-card reveal reveal-delay-2" onclick="copyColor('#d97757', 'Orange')">
+        <div class="color-swatch" style="background:#d97757;">
+          <span class="color-swatch-copy" style="color:#faf9f5;">Copy hex</span>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Orange</div>
+          <div class="color-hex">#d97757</div>
+          <div class="color-usage">Primary accent. CTAs, key highlights, accent bars. The first in the cycle.</div>
+          <span class="color-role-tag" style="background:#f4d3c7; color:#c4674a;">Primary Accent ★</span>
+        </div>
+      </div>
+      <!-- Blue -->
+      <div class="color-card reveal reveal-delay-3" onclick="copyColor('#6a9bcc', 'Blue')">
+        <div class="color-swatch" style="background:#6a9bcc;">
+          <span class="color-swatch-copy" style="color:#faf9f5;">Copy hex</span>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Blue</div>
+          <div class="color-hex">#6a9bcc</div>
+          <div class="color-usage">Secondary accent. Charts, icons, links. Second in the cycle.</div>
+          <span class="color-role-tag" style="background:#d0e3f2; color:#3a6a9c;">Secondary Accent</span>
+        </div>
+      </div>
+      <!-- Green -->
+      <div class="color-card reveal reveal-delay-1" onclick="copyColor('#788c5d', 'Green')">
+        <div class="color-swatch" style="background:#788c5d;">
+          <span class="color-swatch-copy" style="color:#faf9f5;">Copy hex</span>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Green</div>
+          <div class="color-hex">#788c5d</div>
+          <div class="color-usage">Tertiary accent. Supporting visuals, success states. Third in the cycle.</div>
+          <span class="color-role-tag" style="background:#d2dbc5; color:#4a5c2d;">Tertiary Accent</span>
+        </div>
+      </div>
+      <!-- Mid Gray -->
+      <div class="color-card reveal reveal-delay-2" onclick="copyColor('#b0aea5', 'Mid Gray')">
+        <div class="color-swatch" style="background:#b0aea5;">
+          <span class="color-swatch-copy" style="color:#faf9f5;">Copy hex</span>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Mid Gray</div>
+          <div class="color-hex">#b0aea5</div>
+          <div class="color-usage">Secondary and supporting elements. Captions, metadata, decorative use.</div>
+          <span class="color-role-tag" style="background:#e8e6dc; color:#141413;">Supporting</span>
+        </div>
+      </div>
+      <!-- Light Gray -->
+      <div class="color-card reveal reveal-delay-3" onclick="copyColor('#e8e6dc', 'Light Gray')">
+        <div class="color-swatch" style="background:#e8e6dc; border: 1px solid #d0cec5;">
+          <span class="color-swatch-copy" style="color:#141413;">Copy hex</span>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Light Gray</div>
+          <div class="color-hex">#e8e6dc</div>
+          <div class="color-usage">Subtle backgrounds, dividers, alternating table rows. Never as primary text.</div>
+          <span class="color-role-tag" style="background:#e8e6dc; color:#141413;">Background</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;" class="reveal">
+      <div class="section-label">Accent Cycling Order</div>
+      <div class="accent-cycle">
+        <div class="cycle-seg" style="background:#d97757;" title="Orange — First"></div>
+        <div class="cycle-seg" style="background:#6a9bcc;" title="Blue — Second"></div>
+        <div class="cycle-seg" style="background:#788c5d;" title="Green — Third"></div>
+        <div class="cycle-seg" style="background:#d97757;" title="Orange — Repeat"></div>
+        <div class="cycle-seg" style="background:#6a9bcc;"></div>
+        <div class="cycle-seg" style="background:#788c5d;"></div>
+      </div>
+      <p style="font-family:var(--mono); font-size:0.7rem; color:var(--mid-gray); margin-top:0.8rem; letter-spacing:0.06em;">
+        Orange → Blue → Green → Orange → … Use for chart series, icon sequences, shape groups
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TYPOGRAPHY ─────────────────────────────────────── -->
+<section id="typography">
+  <div class="container">
+    <div class="section-divider" style="background: linear-gradient(to right, var(--blue), transparent);"></div>
+    <div class="section-label reveal">02 / Typography</div>
+    <h2 class="section-title reveal reveal-delay-1">Type System</h2>
+    <p class="section-sub reveal reveal-delay-2">
+      Two typefaces. One for authority, one for warmth. Never substitute for alternative fonts without approval.
+    </p>
+
+    <div class="type-showcase">
+      <div class="type-block reveal reveal-delay-1">
+        <div class="type-specimen poppins">Poppins</div>
+        <div class="type-meta">
+          <div class="type-name">Poppins Bold</div>
+          <div class="type-detail">
+            Use for: Headings, titles, labels, UI<br>
+            Weight: 700 Bold, 900 Black<br>
+            Character: Geometric, confident, modern<br>
+            Fallback: Arial Bold
+          </div>
+        </div>
+      </div>
+      <div class="type-block reveal reveal-delay-2">
+        <div class="type-specimen lora">"Lora"</div>
+        <div class="type-meta">
+          <div class="type-name">Lora Regular</div>
+          <div class="type-detail">
+            Use for: Body text, captions, quotes<br>
+            Weight: 400 Regular, 600 SemiBold<br>
+            Character: Warm, editorial, human<br>
+            Fallback: Georgia
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-scale reveal">
+      <div class="type-scale-row">
+        <span class="type-scale-label">Display</span>
+        <span class="type-scale-sample" style="font-family:var(--head); font-weight:900; font-size:2.5rem; color:#faf9f5;">Brand Identity</span>
+        <span class="type-scale-spec">Poppins 900 / 52pt</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H1</span>
+        <span class="type-scale-sample" style="font-family:var(--head); font-weight:700; font-size:1.8rem; color:#faf9f5;">Section Heading</span>
+        <span class="type-scale-spec">Poppins 700 / 28pt</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H2</span>
+        <span class="type-scale-sample" style="font-family:var(--head); font-weight:700; font-size:1.3rem; color:#faf9f5;">Sub-section Title</span>
+        <span class="type-scale-spec">Poppins 700 / 20pt</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">H3</span>
+        <span class="type-scale-sample" style="font-family:var(--head); font-weight:600; font-size:1rem; color:#b0aea5;">Card Title or Label</span>
+        <span class="type-scale-spec">Poppins 600 / 14pt</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Body</span>
+        <span class="type-scale-sample" style="font-family:var(--body); font-size:0.95rem; color:#faf9f5;">Body paragraph text brings warmth to longer reading experiences.</span>
+        <span class="type-scale-spec">Lora 400 / 14pt</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Caption</span>
+        <span class="type-scale-sample" style="font-family:var(--body); font-style:italic; font-size:0.78rem; color:#b0aea5;">Supporting caption or metadata text</span>
+        <span class="type-scale-spec">Lora 400i / 10pt</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Mono</span>
+        <span class="type-scale-sample" style="font-family:var(--mono); font-size:0.78rem; color:#d97757;">#d97757 · v2.1 · DM Mono</span>
+        <span class="type-scale-spec">DM Mono / 11pt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOGO ─────────────────────────────────────── -->
+<section id="logo">
+  <div class="container">
+    <div class="section-divider" style="background: linear-gradient(to right, var(--green), transparent);"></div>
+    <div class="section-label reveal">03 / Logo</div>
+    <h2 class="section-title reveal reveal-delay-1">Logo System</h2>
+    <p class="section-sub reveal reveal-delay-2">
+      The logomark pairs a geometric triangle with the wordmark. Always maintain minimum clear space equal to the height of the triangle on all sides.
+    </p>
+
+    <div class="logo-grid">
+      <div class="logo-card reveal reveal-delay-1">
+        <div class="logo-canvas" style="background:#faf9f5;">
+          <div class="logo-mark-lg">
+            <div class="logo-mark-shape"></div>
+            <span class="logo-mark-text" style="color:#141413;">Studio</span>
+          </div>
+        </div>
+        <div class="logo-card-footer">
+          <span class="logo-card-name" style="color:#141413;">Primary — Light</span>
+          <button class="download-btn" onclick="showToast('Download triggered: logo-primary-light.svg')">↓ SVG</button>
+        </div>
+      </div>
+
+      <div class="logo-card dark-bg reveal reveal-delay-2">
+        <div class="logo-canvas" style="background:#141413;">
+          <div class="logo-mark-lg">
+            <div class="logo-mark-shape white"></div>
+            <span class="logo-mark-text" style="color:#faf9f5;">Studio</span>
+          </div>
+        </div>
+        <div class="logo-card-footer" style="border-color:rgba(255,255,255,0.1);">
+          <span class="logo-card-name" style="color:#b0aea5;">Primary — Dark</span>
+          <button class="download-btn" style="border-color:rgba(255,255,255,0.15); color:#b0aea5;" onclick="showToast('Download triggered: logo-primary-dark.svg')">↓ SVG</button>
+        </div>
+      </div>
+
+      <div class="logo-card orange-bg reveal reveal-delay-3">
+        <div class="logo-canvas" style="background:#d97757;">
+          <div class="logo-mark-lg">
+            <div class="logo-mark-shape white"></div>
+            <span class="logo-mark-text" style="color:#faf9f5;">Studio</span>
+          </div>
+        </div>
+        <div class="logo-card-footer" style="border-color:rgba(0,0,0,0.1); background:rgba(0,0,0,0.08);">
+          <span class="logo-card-name" style="color:rgba(255,255,255,0.85);">Accent — Orange</span>
+          <button class="download-btn" style="border-color:rgba(255,255,255,0.3); color:rgba(255,255,255,0.7);" onclick="showToast('Download triggered: logo-accent-orange.svg')">↓ SVG</button>
+        </div>
+      </div>
+
+      <div class="logo-card reveal reveal-delay-4" style="background:#e8e6dc;">
+        <div class="logo-canvas" style="background:#e8e6dc;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="logo-mark-shape dark"></div>
+            <span class="logo-mark-text" style="color:#141413; font-size:1.1rem;">STUDIO</span>
+          </div>
+          <div style="position:absolute; bottom:1.5rem; right:1.5rem; font-family:var(--mono); font-size:0.65rem; color:#b0aea5; letter-spacing:0.12em;">WORDMARK ONLY</div>
+        </div>
+        <div class="logo-card-footer" style="background:white;">
+          <span class="logo-card-name" style="color:#141413;">Wordmark — Horizontal</span>
+          <button class="download-btn" onclick="showToast('Download triggered: logo-wordmark.svg')">↓ SVG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DO / DON'T -->
+    <div class="do-dont reveal">
+      <div class="do-block">
+        <div class="do-header">✓ Do</div>
+        <div class="do-body">
+          <div class="rule-item"><span class="rule-icon">✓</span>Use on approved backgrounds: white, light, dark, or orange</div>
+          <div class="rule-item"><span class="rule-icon">✓</span>Maintain minimum clear space equal to triangle height</div>
+          <div class="rule-item"><span class="rule-icon">✓</span>Scale proportionally from original SVG files</div>
+          <div class="rule-item"><span class="rule-icon">✓</span>Use the wordmark-only variant in tight horizontal spaces</div>
+        </div>
+      </div>
+      <div class="dont-block">
+        <div class="dont-header">✗ Don't</div>
+        <div class="dont-body">
+          <div class="rule-item"><span class="rule-icon">✗</span>Stretch, skew, or rotate the logo</div>
+          <div class="rule-item"><span class="rule-icon">✗</span>Place on busy photographic backgrounds</div>
+          <div class="rule-item"><span class="rule-icon">✗</span>Recolor the triangle or wordmark independently</div>
+          <div class="rule-item"><span class="rule-icon">✗</span>Use drop shadows, outlines, or decorative effects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SPACING ─────────────────────────────────────── -->
+<section id="spacing">
+  <div class="container">
+    <div class="section-divider"></div>
+    <div class="section-label reveal">04 / Spacing & Layout</div>
+    <h2 class="section-title reveal reveal-delay-1">Space Scale</h2>
+    <p class="section-sub reveal reveal-delay-2">
+      An 8px base grid. All spacing values are multiples of 4. Consistent spacing creates rhythm and visual hierarchy.
+    </p>
+    <div class="spacing-demo">
+      <div class="spacing-card reveal reveal-delay-1">
+        <div class="spacing-visual" style="width:4px; height:4px;"></div>
+        <div class="spacing-value">4px</div>
+        <div class="spacing-name">XS — Tight</div>
+      </div>
+      <div class="spacing-card reveal reveal-delay-2">
+        <div class="spacing-visual" style="width:12px; height:12px;"></div>
+        <div class="spacing-value">12px</div>
+        <div class="spacing-name">SM — Compact</div>
+      </div>
+      <div class="spacing-card reveal reveal-delay-3">
+        <div class="spacing-visual" style="width:24px; height:24px;"></div>
+        <div class="spacing-value">24px</div>
+        <div class="spacing-name">MD — Default</div>
+      </div>
+      <div class="spacing-card reveal reveal-delay-4">
+        <div class="spacing-visual" style="width:48px; height:48px;"></div>
+        <div class="spacing-value">48px</div>
+        <div class="spacing-name">LG — Relaxed</div>
+      </div>
+    </div>
+
+    <!-- Layout rules callout -->
+    <div style="background:var(--dark); border-radius:6px; padding:2.5rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:2rem;" class="reveal">
+      <div>
+        <div style="font-family:var(--mono); font-size:0.65rem; color:var(--orange); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.8rem;">Container</div>
+        <div style="font-family:var(--head); font-size:1.4rem; font-weight:900; color:var(--light); margin-bottom:0.4rem;">1200px</div>
+        <div style="font-family:var(--body); font-size:0.82rem; color:var(--mid-gray); line-height:1.6;">Max container width. Centered with auto margins. 48px gutter on mobile.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono); font-size:0.65rem; color:var(--blue); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.8rem;">Margins</div>
+        <div style="font-family:var(--head); font-size:1.4rem; font-weight:900; color:var(--light); margin-bottom:0.4rem;">48px</div>
+        <div style="font-family:var(--body); font-size:0.82rem; color:var(--mid-gray); line-height:1.6;">Minimum page margin. In presentations, never place content closer than 0.5" from slide edge.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono); font-size:0.65rem; color:var(--green); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.8rem;">Grid Gap</div>
+        <div style="font-family:var(--head); font-size:1.4rem; font-weight:900; color:var(--light); margin-bottom:0.4rem;">24px</div>
+        <div style="font-family:var(--body); font-size:0.82rem; color:var(--mid-gray); line-height:1.6;">Standard grid column gap. Use 16px for compact layouts, 48px for editorial sections.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VOICE ─────────────────────────────────────── -->
+<section id="voice">
+  <div class="container">
+    <div class="section-divider" style="background: linear-gradient(to right, var(--blue), transparent);"></div>
+    <div class="section-label reveal">05 / Voice & Tone</div>
+    <h2 class="section-title reveal reveal-delay-1">Brand Voice</h2>
+    <p class="section-sub reveal reveal-delay-2">
+      How we say things is as important as what we say. These six traits define our voice across every touchpoint.
+    </p>
+    <div class="voice-grid">
+      <div class="voice-card reveal reveal-delay-1">
+        <div class="voice-icon">🎯</div>
+        <div class="voice-trait">Direct</div>
+        <div class="voice-desc">We lead with the point. No fluff, no padding. Respect the reader's time.</div>
+        <div class="voice-example">"Ship faster. Communicate clearer. Build trust."</div>
+      </div>
+      <div class="voice-card reveal reveal-delay-2">
+        <div class="voice-icon">🔍</div>
+        <div class="voice-trait">Precise</div>
+        <div class="voice-desc">Specific language over vague claims. Numbers beat adjectives.</div>
+        <div class="voice-example">"94% brand recall, up from 61% last quarter."</div>
+      </div>
+      <div class="voice-card reveal reveal-delay-3">
+        <div class="voice-icon">💡</div>
+        <div class="voice-trait">Curious</div>
+        <div class="voice-desc">We ask questions and stay open to better ideas. Intellectual honesty above comfort.</div>
+        <div class="voice-example">"What if we approached it differently?"</div>
+      </div>
+      <div class="voice-card reveal reveal-delay-1">
+        <div class="voice-icon">🤝</div>
+        <div class="voice-trait">Human</div>
+        <div class="voice-desc">Warm but not gushing. Approachable but not casual. We're people, not a brand machine.</div>
+        <div class="voice-example">"Here's what we found — and what it means for you."</div>
+      </div>
+      <div class="voice-card reveal reveal-delay-2">
+        <div class="voice-icon">⚡</div>
+        <div class="voice-trait">Bold</div>
+        <div class="voice-desc">We take positions. We don't hedge every statement with "potentially" and "perhaps."</div>
+        <div class="voice-example">"This is the right approach. Here's why."</div>
+      </div>
+      <div class="voice-card reveal reveal-delay-3">
+        <div class="voice-icon">🌱</div>
+        <div class="voice-trait">Grounded</div>
+        <div class="voice-desc">Real language over jargon. We explain without condescending.</div>
+        <div class="voice-example">"No buzzwords. Just clear thinking."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOWNLOADS ─────────────────────────────────────── -->
+<section id="downloads">
+  <div class="container">
+    <div class="section-label reveal">06 / Asset Library</div>
+    <h2 class="section-title reveal reveal-delay-1">Download Assets</h2>
+    <p class="section-sub reveal reveal-delay-2">
+      Everything your team needs to ship on-brand work. All assets follow the guidelines in this document.
+      For custom requests, contact the brand team.
+    </p>
+    <div class="downloads-grid">
+      <div class="dl-card reveal reveal-delay-1" onclick="showToast('Preparing logo package…')">
+        <div class="dl-icon">△</div>
+        <div class="dl-name">Logo Package</div>
+        <div class="dl-desc">All logo variants: primary, dark, orange, wordmark-only, and icon mark.</div>
+        <div class="dl-formats">
+          <span class="dl-tag">SVG</span>
+          <span class="dl-tag">PNG</span>
+          <span class="dl-tag">EPS</span>
+          <span class="dl-tag">PDF</span>
+        </div>
+      </div>
+      <div class="dl-card reveal reveal-delay-2" onclick="showToast('Preparing color swatches…')">
+        <div class="dl-icon">◉</div>
+        <div class="dl-name">Color Swatches</div>
+        <div class="dl-desc">Brand palette swatches for Figma, Adobe CC, Sketch, and Canva.</div>
+        <div class="dl-formats">
+          <span class="dl-tag">ASE</span>
+          <span class="dl-tag">CLSX</span>
+          <span class="dl-tag">JSON</span>
+        </div>
+      </div>
+      <div class="dl-card reveal reveal-delay-3" onclick="showToast('Preparing font files…')">
+        <div class="dl-icon">Aa</div>
+        <div class="dl-name">Typography</div>
+        <div class="dl-desc">Poppins and Lora font files plus specimen PDF with usage guidelines.</div>
+        <div class="dl-formats">
+          <span class="dl-tag">OTF</span>
+          <span class="dl-tag">WOFF2</span>
+          <span class="dl-tag">PDF</span>
+        </div>
+      </div>
+      <div class="dl-card reveal reveal-delay-1" onclick="showToast('Preparing Figma library…')">
+        <div class="dl-icon">⬡</div>
+        <div class="dl-name">Figma Kit</div>
+        <div class="dl-desc">Complete design system with components, tokens, and auto-layout patterns.</div>
+        <div class="dl-formats">
+          <span class="dl-tag">FIG</span>
+          <span class="dl-tag">Components</span>
+        </div>
+      </div>
+      <div class="dl-card reveal reveal-delay-2" onclick="showToast('Preparing presentation template…')">
+        <div class="dl-icon">▤</div>
+        <div class="dl-name">Slide Templates</div>
+        <div class="dl-desc">PowerPoint and Google Slides templates with all layouts and master slides.</div>
+        <div class="dl-formats">
+          <span class="dl-tag">PPTX</span>
+          <span class="dl-tag">GSLIDES</span>
+          <span class="dl-tag">KEY</span>
+        </div>
+      </div>
+      <div class="dl-card reveal reveal-delay-3" onclick="showToast('Preparing brand guidelines PDF…')">
+        <div class="dl-icon">📄</div>
+        <div class="dl-name">Brand Guidelines PDF</div>
+        <div class="dl-desc">This complete guide as a shareable PDF for external partners and vendors.</div>
+        <div class="dl-formats">
+          <span class="dl-tag">PDF</span>
+          <span class="dl-tag">v2.1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        © 2026 Studio · Brand Guidelines · Questions? <a href="/cdn-cgi/l/email-protection#c7a5b5a6a9a387b4b3b2a3aea8e9a4a8" style="color:var(--orange); text-decoration:none;"><span class="__cf_email__" data-cfemail="f29080939c96b2818687969b9ddc919d">[email&#160;protected]</span></a>
+      </div>
+      <span class="footer-version">v2.1 · Updated March 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─── COPY COLOR ────────────────────────────────────────
+function copyColor(hex, name) {
+  navigator.clipboard.writeText(hex).then(() => {
+    showToast(`${name} copied: ${hex}`);
+  }).catch(() => {
+    showToast(`${name}: ${hex}`);
+  });
+}
+
+// ─── TOAST ────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── SCROLL REVEAL ────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── ACTIVE NAV & SIDE DOTS ────────────────────────────────────────
+const sections = ['hero','colors','typography','logo','spacing','voice','downloads'];
+const dots = document.querySelectorAll('.side-dot');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateActiveSection() {
+  let current = 'hero';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', sections[i] === current);
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', updateActiveSection, { passive: true });
+updateActiveSection();
+
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    document.getElementById(sections[i]).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ─── SEARCH ────────────────────────────────────────
+document.getElementById('searchInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const q = e.target.value.toLowerCase().trim();
+    const map = {
+      'color': '#colors', 'orange': '#colors', 'blue': '#colors', 'green': '#colors', 'palette': '#colors',
+      'type': '#typography', 'font': '#typography', 'poppins': '#typography', 'lora': '#typography',
+      'logo': '#logo', 'mark': '#logo', 'wordmark': '#logo',
+      'space': '#spacing', 'grid': '#spacing', 'layout': '#spacing',
+      'voice': '#voice', 'tone': '#voice', 'copy': '#voice',
+      'download': '#downloads', 'asset': '#downloads', 'file': '#downloads',
+    };
+    const match = Object.keys(map).find(k => q.includes(k));
+    if (match) {
+      document.queryS
